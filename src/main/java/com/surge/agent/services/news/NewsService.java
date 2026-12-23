@@ -7,6 +7,7 @@ import com.google.common.collect.Queues;
 import com.surge.agent.model.NewsArticle;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -21,8 +22,10 @@ import java.util.Queue;
 @Slf4j
 @RequiredArgsConstructor
 public class NewsService {
-    private final String API_KEY = "REMOVED";
-//    private final String BASE_URL = "https://cryptopanic.com/api/v1/posts/?auth_token=" + API_KEY + "&currencies=ETH";
+    @Value("${api.cryptocompare.key:}")
+    private String apiKey;
+
+//    private final String BASE_URL = "https://cryptopanic.com/api/v1/posts/?auth_token=" + apiKey + "&currencies=ETH";
     private final String BASE_URL = "https://data-api.coindesk.com/news/v1/article/list?lang=EN&limit=10";
 
     private final Queue<NewsArticle> newsHistory = Queues.synchronizedQueue(EvictingQueue.create(100));
@@ -61,7 +64,7 @@ public class NewsService {
         try {
             HttpHeaders headers = new HttpHeaders();
             headers.set("Content-Type", "application/json; charset=UTF-8");
-            headers.set("Authorization", "Apikey " + API_KEY);
+            headers.set("Authorization", "Apikey " + apiKey);
             headers.setAccept(List.of(MediaType.APPLICATION_JSON));
 
             HttpEntity<String> entity = new HttpEntity<>(headers);

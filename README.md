@@ -67,7 +67,9 @@ Redis Server (Running on localhost:6379 or configured via application.yml)
 A Sepolia RPC Provider (Infura/Alchemy)
 
 Configuration
-Update src/main/resources/application.properties:
+Copy `.env.example` to `.env` and add your own values. Git ignores `.env`, so never put keys in `application.properties`.
+
+Use a separate test wallet that holds Sepolia test funds only.
 
 ## 📊 Contract Integration (Sepolia)
 
